@@ -67,7 +67,7 @@ docker compose up --build -d
 
 ## Próximos Passos Salvos (Roadmap)
 
-1. **Deploy Containerizado em Produção (`MySQL 8.0` + `API` + `SMTP`):** Subir o ambiente `docker compose up --build -d` (ou publicar na VPS `engine.lat` / Cloud Run) com `USE_IN_MEMORY_DB=false`, aplicando automaticamente a migration `001_initial_schema.sql` e o seed relacional `003_seed_tecdoc_national_fleet.sql`.
+1. **Deploy Containerizado em Produção (`MySQL 8.0` + `API` + `SMTP`):** Subir o ambiente `docker compose up --build -d` (ou publicar na VPS `hex.lat` / Cloud Run) com `USE_IN_MEMORY_DB=false`, aplicando automaticamente a migration `001_initial_schema.sql` e o seed relacional `003_seed_tecdoc_national_fleet.sql`.
 2. **Consulta por Placa (Mercosul e Antiga) na Omnibox (`/index`):** Resolver placa digitada na barra de busca para identificar instantaneamente marca, modelo, versão e ano do veículo.
 3. **Inclusão de Mão de Obra e Desconto Comercial no Orçamento (`#quote-drawer`):** Permitir adicionar serviços de mão de obra (troca de óleo, sangria de freio, troca de fluido de câmbio) e desconto comercial na gaveta lateral, PDF e WhatsApp.
 4. **Alerta de Revisão Preventiva na Carteira de Clientes (`/oficina`):** Indicar clientes cuja última troca completou 6 meses / 10.000 km com disparo de lembrete via WhatsApp em 1 clique.

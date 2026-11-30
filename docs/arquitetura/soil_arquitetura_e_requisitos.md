@@ -6,7 +6,7 @@
 
 **Stack Tecnológica:**
 - **Linguagem:** TypeScript 5.8+ (`strict: true`, `noUncheckedIndexedAccess: true`, `exactOptionalPropertyTypes: true`)
-- **Backend:** Node.js 22 LTS, Fastify 5, Zod (validação e contratos), `mysql2/promise` (Prepared Statements nativos), Argon2id (hashing de senhas), JOSE/JWT (autenticação stateless + refresh token), Nodemailer (`mail.engine.lat`)
+- **Backend:** Node.js 22 LTS, Fastify 5, Zod (validação e contratos), `mysql2/promise` (Prepared Statements nativos), Argon2id (hashing de senhas), JOSE/JWT (autenticação stateless + refresh token), Nodemailer (`mail.hex.lat`)
 - **Banco de Dados:** MySQL 8.0 (`utf8mb4_0900_ai_ci`, InnoDB, Covering Indexes `B+Tree` e `FULLTEXT`)
 - **Frontend:** Angular 19+ (Standalone Components, Signals), Angular Material 3, Tailwind CSS
 - **Motor de Testes (Pirâmide TDD):** Vitest (Unitários e Integração), Supertest / `fastify.inject` (Contratos HTTP) e Playwright (E2E)
@@ -53,7 +53,7 @@ Baseado na teoria de sistemas de tipos (**Benjamin C. Pierce**, *Types and Progr
 | **RF07** | **Carteira de Clientes por Empresa (Multi-Tenant)** | Operadores cadastram, listam, editam e removem clientes (`name`, `phone`, `email`) vinculados ao `companyId` da sua oficina. O mesmo e-mail ou telefone não pode ser duplicado dentro do mesmo CNPJ, mas pode existir de forma independente no cadastro de outro CNPJ. |
 | **RF08** | **Busca com Desambiguação e Consulta Técnica (`/lookup`)** | Busca textual e por filtros (Fabricante, Modelo, Ano). Se mais de um veículo corresponder aos termos informados, retorna a lista de **desambiguação** (exibindo versão/motor e faixa de anos) para seleção exata. Selecionado o veículo único, retorna os **6 itens técnicos obrigatórios** acompanhados de litragem, notas e produtos compatíveis disponíveis no CNPJ logado. |
 | **RF09** | **Motor de Orçamentos (3 Faixas + Edição Interativa)** | A partir do veículo selecionado e do `companyId` logado, gera automaticamente **3 perfis de orçamento** para os 6 itens técnicos:<br>1. **Mais Barato (`CHEAPEST`):** seleciona o produto disponível de menor preço para cada especificação.<br>2. **Mais Caro (`MOST_EXPENSIVE`):** seleciona o produto disponível de maior preço para cada especificação.<br>3. **Melhor Qualidade (`BEST_QUALITY`):** prioriza os produtos marcados com `isBestQuality = true` na categoria.<br>Permite manipulação livre antes do fechamento: adicionar/remover itens, alterar quantidades, sobrescrever preço unitário e vincular/trocar o cliente destinatário (`clientId`), recalculando o total sem erros de ponto flutuante. |
-| **RF10** | **Disparo de Orçamento por E-mail** | Renderiza o orçamento finalizado em template HTML limpo e profissional (com dados da oficina, veículo, tabela de itens, valores e total) e envia para o e-mail do cliente via SMTP (`mail.engine.lat`), registrando `status = 'SENT'` e `sentAt`. |
+| **RF10** | **Disparo de Orçamento por E-mail** | Renderiza o orçamento finalizado em template HTML limpo e profissional (com dados da oficina, veículo, tabela de itens, valores e total) e envia para o e-mail do cliente via SMTP (`mail.hex.lat`), registrando `status = 'SENT'` e `sentAt`. |
 | **RF11** | **Portal Web em 3 Rotas (`/principal`, `/help`, `/index`)** | `/principal`: Landing Page de apresentação do produto e cadastro de empresas.<br>`/help`: Central de treinamento rápido e documentação de uso.<br>`/index` (ou `/app`): Aplicação operacional de busca, desambiguação, gestão de clientes/produtos e envio de orçamentos. |
 
 ### 2.2. Requisitos Não Funcionais (RNF)
@@ -90,9 +90,9 @@ flowchart TB
         end
     end
 
-    subgraph External["Infraestrutura (engine.lat)"]
-        MySQL[("MySQL 8.0 (db.engine.lat)")]
-        SMTP["Servidor de E-mail (mail.engine.lat)"]
+    subgraph External["Infraestrutura (hex.lat)"]
+        MySQL[("MySQL 8.0 (db.hex.lat)")]
+        SMTP["Servidor de E-mail (mail.hex.lat)"]
     end
 
     Web --> Contracts

@@ -6,8 +6,8 @@ info:
     API RESTful Multi-Tenant para consulta técnica dos 6 itens obrigatórios de lubrificação/filtragem
     com desambiguação de veículos e geração/envio de orçamentos em 3 faixas (Mais Barato, Melhor Qualidade e Mais Caro).
 servers:
-  - url: https://api.engine.lat
-    description: Servidor de Produção (engine.lat)
+  - url: https://api.hex.lat
+    description: Servidor de Produção (hex.lat)
   - url: http://localhost:3000
     description: Desenvolvimento Local
 components:

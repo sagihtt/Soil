@@ -117,7 +117,7 @@ Contém os contratos de saída (`ports/`) e os Casos de Uso que implementam os R
 - **Segurança e Mensageria:**
   - `ScryptPasswordHasher.ts`: Derivação criptográfica de senhas com salt aleatório de 16 bytes e comparação em tempo constante (`timingSafeEqual`).
   - `JwtTokenService.ts`: Assinatura e verificação de tokens JWT (`HS256`) carregando `userId`, `companyId`, `role` e `status`.
-  - `NodemailerSmtpService.ts`: Cliente SMTP configurável (`mail.engine.lat`) com fallback automático para `FakeMailService` em desenvolvimento/testes.
+  - `NodemailerSmtpService.ts`: Cliente SMTP configurável (`mail.hex.lat`) com fallback automático para `FakeMailService` em desenvolvimento/testes.
 
 ### 3.4. Camada de Apresentação e Portal Web Estilo Google Antigravity (`apps/api/src/presentation` e `apps/web/public`)
 - **Proteção Anti-IDOR:** Nenhuma rota de escrita de produtos, clientes ou orçamentos confia em `companyId` enviado no corpo JSON; o `companyId` é extraído obrigatoriamente do token JWT validado pelo middleware `requireAuth`.
@@ -254,9 +254,9 @@ Com o servidor ativo, acesse no navegador:
 
 Os próximos passos estratégicos e técnicos mapeados para a continuação do projeto são:
 
-1. **Publicação em Produção na VPS (`engine.lat`) com HTTPS e MySQL 8.0 Real:**
+1. **Publicação em Produção na VPS (`hex.lat`) com HTTPS e MySQL 8.0 Real:**
    - Provisionar os containers via `docker compose up --build -d` na VPS, aplicar a migração `001_initial_schema.sql` e importar o seed relacional completo `003_seed_tecdoc_national_fleet.sql` (93 itens de catálogo, 3.851 veículos da frota nacional, 23.106 especificações técnicas e 279 produtos base).
-   - Configurar proxy reverso (Nginx/Caddy) com certificado TLS/HTTPS automático e conectar as credenciais reais do servidor SMTP (`mail.engine.lat`).
+   - Configurar proxy reverso (Nginx/Caddy) com certificado TLS/HTTPS automático e conectar as credenciais reais do servidor SMTP (`mail.hex.lat`).
 2. **Consulta Rápida por Placa (Mercosul / Antiga) na Omnibox (`/index`):**
    - Adicionar detecção automática de padrão de placa brasileira (`ABC1D23` ou `ABC-1234`) na barra de busca principal para resolver marca, modelo, ano e motorização diretamente para o veículo correspondente no catálogo SOIL.
 3. **Baixa Automática de Estoque e Controle de Quantidade Disponível (`/oficina`):**
