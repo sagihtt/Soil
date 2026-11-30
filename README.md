@@ -19,10 +19,6 @@ Plataforma multi-tenant construída em **TypeScript Estrito**, **Clean Architect
   - [docker-compose.yml](./docker-compose.yml) (Orquestração completa: MySQL 8.0 com migrations/seeds automáticos, API SOIL e Mailpit SMTP/UI)
   - [.env.example](./.env.example) (Modelo de variáveis de ambiente para produção)
   - [.github/workflows/ci.yml](./.github/workflows/ci.yml) (Pipeline GitHub Actions validando `npm run typecheck` e `npm test` em Node.js 20)
-- **Histórico Integral da Conversação e Relatórios de Arquitetura:**
-  - [docs/conversacao/HISTORICO_CONVERSACAO_SOIL.md](./docs/conversacao/HISTORICO_CONVERSACAO_SOIL.md)
-  - [docs/conversacao/RELATORIOS_SUBAGENTES_ARQUITETURA.md](./docs/conversacao/RELATORIOS_SUBAGENTES_ARQUITETURA.md)
-  - [docs/conversacao/transcript_full.jsonl](./docs/conversacao/transcript_full.jsonl)
 
 ## Comandos Rápidos
 

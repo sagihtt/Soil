@@ -34,6 +34,11 @@ __pycache__/
 # IDE e Sistema Operacional
 .vscode/
 .idea/
+.claude/
+.agents/
+CLAUDE.md
+AGENTS.md
+docs/conversacao/
 *.swp
 *.swo
 .DS_Store

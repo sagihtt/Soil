@@ -26,7 +26,12 @@ import { AppDependencies, buildApp } from './app.js';
 async function bootstrap(): Promise<void> {
   const port = Number(process.env['PORT'] ?? 3000);
   const host = process.env['HOST'] ?? '0.0.0.0';
-  const jwtSecret = process.env['JWT_SECRET'] ?? 'soil-dev-secret-change-in-prod-2026';
+  const isProduction = process.env['NODE_ENV'] === 'production';
+  const envJwtSecret = process.env['JWT_SECRET']?.trim();
+  if (isProduction && (!envJwtSecret || envJwtSecret.includes('change-this-secret'))) {
+    throw new Error('JWT_SECRET obrigatorio e seguro em ambiente de producao.');
+  }
+  const jwtSecret = envJwtSecret || 'soil-dev-secret-change-in-prod-2026';
   const useInMemory = process.env['USE_IN_MEMORY_DB'] === 'true';
 
   const passwordHasher = new ScryptPasswordHasher();
