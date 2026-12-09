@@ -5,7 +5,6 @@ Plataforma multi-tenant construída em **TypeScript Estrito**, **Clean Architect
 ## Documentação e Histórico Salvos no Projeto
 
 - **Documentação Técnica e Funcional Completa:** [docs/DOCUMENTACAO_COMPLETA_SOIL.md](./docs/DOCUMENTACAO_COMPLETA_SOIL.md)
-- **Plano Diretor de Engenharia e TDD:** [docs/plans/2026-10-24-soil-master-plan.md](./docs/plans/2026-10-24-soil-master-plan.md)
 - **Arquitetura de Alto e Baixo Nível:** [docs/arquitetura/soil_arquitetura_e_requisitos.md](./docs/arquitetura/soil_arquitetura_e_requisitos.md)
 - **Contrato OpenAPI 3.1.0:** [docs/api/openapi.yaml](./docs/api/openapi.yaml)
 - **Migrations, Pipeline ETL TecDoc e Seeds SQL (MySQL 8.0+):**

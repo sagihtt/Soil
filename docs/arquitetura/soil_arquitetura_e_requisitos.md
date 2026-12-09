@@ -1,6 +1,6 @@
 # Plano Diretor de Engenharia, Arquitetura (Alto e Baixo Nível) e Execução TDD: Soil
 
-**Objetivo:** Construir o sistema **Soil** do zero em [0.Desenvolvimento](file:///C:/Users/thiag/Desktop/Engine/0.Desenvolvimento) (plano salvo também em [2026-10-24-soil-master-plan.md](file:///C:/Users/thiag/Desktop/Engine/0.Desenvolvimento/docs/plans/2026-10-24-soil-master-plan.md)), como uma plataforma SaaS B2B multi-tenant para oficinas e centros automotivos consultarem especificações técnicas de lubrificantes e filtros e gerarem/enviarem orçamentos inteligentes por e-mail, guiada por Clean Architecture, DDD Tático, Clean Code e Test-Driven Development (TDD).
+**Objetivo:** Plataforma SaaS B2B multi-tenant para oficinas e centros automotivos consultarem especificações técnicas de lubrificantes e filtros e gerarem/enviarem orçamentos inteligentes por e-mail, guiada por Clean Architecture, DDD Tático, Clean Code e Test-Driven Development (TDD).
 
 **Arquitetura:** Monorepo Full-Stack em TypeScript Estrito (`apps/api`, `apps/web`, `packages/shared`, `infra/database`) aplicando **Arquitetura Hexagonal / Clean Architecture** no backend (Domínio puro isolado de frameworks, Casos de Uso orientados a portas/interfaces e adaptadores MySQL 8.0 + Fastify) e **Angular 19+ (Signals + Material Design 3)** no frontend.
 
@@ -107,7 +107,7 @@ flowchart TB
 
 ### 3.2. Arquitetura de Baixo Nível (Padrões de Projeto e Estrutura de Pastas)
 
-Pautado em **Clean Architecture (Robert C. Martin)**, **Domain-Driven Design (Eric Evans)** e **Design Patterns (GoF - Gamma et al.)**, o código em [0.Desenvolvimento](file:///C:/Users/thiag/Desktop/Engine/0.Desenvolvimento) seguirá esta organização física e teórica:
+Pautado em **Clean Architecture (Robert C. Martin)**, **Domain-Driven Design (Eric Evans)** e **Design Patterns (GoF - Gamma et al.)**, o código do projeto seguirá esta organização física e teórica:
 
 ```text
 C:\Users\thiag\Desktop\Engine\0.Desenvolvimento\
@@ -168,7 +168,7 @@ C:\Users\thiag\Desktop\Engine\0.Desenvolvimento\
 
 ## 4. Plano de Implementação Passo a Passo Guiado por TDD
 
-Cada fase abaixo segue rigorosamente o ciclo **RED (escrever o teste que falha) → GREEN (implementar o código mínimo) → REFACTOR (limpar e validar)** dentro de [0.Desenvolvimento](file:///C:/Users/thiag/Desktop/Engine/0.Desenvolvimento).
+Cada fase abaixo segue rigorosamente o ciclo **RED (escrever o teste que falha) → GREEN (implementar o código mínimo) → REFACTOR (limpar e validar)** dentro do monorepo:
 
 ### Fase 1: Fundação do Monorepo, Ferramental Estrito e Contratos Compartilhados
 - **Tarefa 1.1:** Inicializar o monorepo em `C:\Users\thiag\Desktop\Engine\0.Desenvolvimento` com `package.json` (workspaces `packages/shared`, `apps/api`, `apps/web`), `tsconfig.base.json` (modo ultra-estrito), Vitest e ESLint/Prettier.

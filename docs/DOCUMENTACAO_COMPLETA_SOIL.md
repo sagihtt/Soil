@@ -33,7 +33,6 @@ C:\Users\thiag\Desktop\Engine\0.Desenvolvimento\
 ├── docs/
 │   ├── DOCUMENTACAO_COMPLETA_SOIL.md             # Esta documentação técnica e funcional consolidada
 │   ├── api/openapi.yaml                          # Especificação OpenAPI 3.1.0 completa da API REST
-│   ├── plans/2026-10-24-soil-master-plan.md      # Plano Diretor de Engenharia e TDD
 │   └── arquitetura/
 │       ├── soil_arquitetura_e_requisitos.md      # Documento de Arquitetura de Alto e Baixo Nível
 │       └── soil_erd_atual.png                    # Diagrama Entidade-Relacionamento
